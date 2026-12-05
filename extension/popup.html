@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LingoPage</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn" id="backButton" hidden aria-label="返回" title="返回">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        </button>
+        <span class="brand-icon" id="brandIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+          </svg>
+        </span>
+        <span class="brand-title" id="headerTitle">LingoPage</span>
+      </div>
+
+      <div class="topbar-right">
+        <span class="status-pill" id="connectionState" title="API 配置状态">
+          <i aria-hidden="true"></i><span>未配置</span>
+        </span>
+        <button type="button" class="icon-btn" id="settingsButton" aria-label="设置" title="API 与设置">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view is-active" id="controlView">
+        <button type="button" class="pill-primary" id="togglePageButton" title="快捷键 Alt+A">
+          <span id="togglePageLabel">翻译当前网页</span>
+          <span class="kbd-hint">Alt+A</span>
+        </button>
+
+        <div class="segmented" role="group" aria-label="显示模式">
+          <button type="button" class="seg-btn is-active" data-mode="bilingual">双语对照</button>
+          <button type="button" class="seg-btn" data-mode="only">仅译文</button>
+          <button type="button" class="seg-btn" data-mode="original">原文</button>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-meta">
+            <span id="progressSummary">就绪</span>
+            <div class="inline-links">
+              <button type="button" class="text-btn is-danger" id="retryFailedButton" hidden>重试失败</button>
+              <button type="button" class="text-btn" id="retranslateButton" title="忽略缓存整页重译">重译</button>
+            </div>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="lang-row">
+            <select id="sourceLanguage" aria-label="源语言"></select>
+            <span class="lang-arrow" aria-hidden="true">→</span>
+            <select id="targetLanguage" aria-label="目标语言"></select>
+          </div>
+          <div class="divider"></div>
+          <div class="style-row">
+            <label class="inline-select">
+              <span>风格</span>
+              <select id="translationStyle" aria-label="翻译风格"></select>
+            </label>
+            <label class="inline-select">
+              <span>样式</span>
+              <select id="bilingualTheme" aria-label="双语外观"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="domain-bar">
+          <span class="domain-host" id="currentHostname">当前页不可用</span>
+          <div class="domain-pills">
+            <button type="button" class="mini-pill" id="autoDomainButton" disabled>自动翻译</button>
+            <button type="button" class="mini-pill" id="blockDomainButton" disabled>屏蔽</button>
+          </div>
+        </div>
+
+        <p class="inline-message" id="controlMessage" role="status"></p>
+      </section>
+
+      <section class="view settings-view" id="settingsView">
+        <form id="settingsForm" novalidate>
+          <div class="card form-group">
+            <div class="two-columns">
+              <label class="field">
+                <span>服务商</span>
+                <select id="provider">
+                  <option value="deepseek">DeepSeek</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="gemini">Gemini 兼容</option>
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="ollama">Ollama 本地</option>
+                  <option value="custom">自定义</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>模型 ID</span>
+                <input id="model" type="text" autocomplete="off" spellcheck="false" placeholder="deepseek-chat">
+              </label>
+            </div>
+
+            <label class="field">
+              <span>API 地址</span>
+              <input id="endpoint" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+            </label>
+
+            <label class="field">
+              <span>API 密钥</span>
+              <span class="password-field">
+                <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...（本地/内网可留空）">
+                <button type="button" id="toggleApiKey" title="显示或隐藏密钥">显示</button>
+              </span>
+            </label>
+
+            <label class="field">
+              <span>图片视觉模型（留空自动）</span>
+              <input id="visionModel" type="text" autocomplete="off" spellcheck="false" placeholder="留空自动（DeepSeek 用 deepseek-flash）">
+            </label>
+
+            <label class="field">
+              <span>术语与指令（可选）</span>
+              <textarea id="customPrompt" rows="2" maxlength="800" placeholder="例如：LLM=大语言模型；保留专有名词英文"></textarea>
+            </label>
+
+            <div class="two-columns equal">
+              <label class="field">
+                <span>并发数 (1–6)</span>
+                <input id="concurrency" type="number" min="1" max="6" step="1">
+              </label>
+              <label class="field">
+                <span>温度 (0–2)</span>
+                <input id="temperature" type="number" min="0" max="2" step="0.01">
+              </label>
+            </div>
+          </div>
+
+          <div class="card switches-card">
+            <div class="switch-row">
+              <div><strong>逐段流式上屏</strong><span>同批译文边生成边显示</span></div>
+              <input id="stream" type="checkbox" class="lp-theme-switch" aria-label="逐段流式上屏">
+            </div>
+            <div class="switch-row">
+              <div><strong>网页侧边悬浮球</strong><span>翻译激活页显示快捷入口</span></div>
+              <input id="showFloatingBall" type="checkbox" class="lp-theme-switch" aria-label="网页侧边悬浮球">
+            </div>
+            <div class="switch-row">
+              <div><strong>全站常驻悬浮球</strong><span>需授予网页权限，在所有站点显示</span></div>
+              <input id="alwaysShowFloatingBall" type="checkbox" class="lp-theme-switch" aria-label="全站常驻悬浮球">
+            </div>
+            <div class="switch-row">
+              <div><strong>自动翻译帖子图片</strong><span>开启后视口内大图自动译，关闭仅悬停/右键按需译</span></div>
+              <input id="autoTranslateImages" type="checkbox" class="lp-theme-switch" aria-label="自动翻译帖子图片">
+            </div>
+            <div class="cache-row">
+              <span>会话缓存 <strong id="cacheCount">0</strong> 段（关浏览器自动清零）</span>
+              <button type="button" class="text-btn" id="clearCacheButton">清空</button>
+            </div>
+          </div>
+
+          <p class="privacy-hint">密钥仅存扩展本地且不暴露给网页；公网携带密钥强制 HTTPS。</p>
+          <p class="inline-message" id="settingsMessage" role="status"></p>
+
+          <div class="form-actions">
+            <button type="button" class="pill-tonal" id="testButton">测试连接</button>
+            <button type="submit" class="pill-primary compact" id="saveButton">保存</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

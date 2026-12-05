@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "LingoPage AI 全屏翻译",
+  "version": "1.0.0",
+  "description": "极速低延迟的 Chrome 全屏 AI 翻译扩展，支持 DeepSeek 与 OpenAI 兼容接口、智能防破版双语对照与隐私会话缓存。",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://api.deepseek.com/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "LingoPage AI 全屏翻译",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "toggle-page-translate": {
+      "suggested_key": {
+        "default": "Alt+A"
+      },
+      "description": "一键开启或还原当前页全屏翻译"
+    },
+    "cycle-display-mode": {
+      "suggested_key": {
+        "default": "Alt+Shift+A"
+      },
+      "description": "切换当前页显示模式（双语对照 / 仅译文 / 原文）"
+    }
+  }
+}

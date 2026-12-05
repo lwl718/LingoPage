@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LingoPage Full-Page Translation Fixture</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #f6f8fa;
+        --border: #d8dee4;
+        --text: #1f2328;
+        --muted: #656d76;
+        --accent: #2563eb;
+      }
+      body.dark {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --border: #30363d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --accent: #58a6ff;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.65;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 24px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      nav button {
+        margin-left: auto;
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--text);
+        cursor: pointer;
+      }
+      main {
+        max-width: 860px;
+        margin: 28px auto;
+        padding: 0 20px 80px;
+      }
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 20px 0;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      .row-chips {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .chip {
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        font-size: 13px;
+        line-height: 20px;
+      }
+      pre {
+        padding: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+      code {
+        padding: 1px 5px;
+        border-radius: 4px;
+        background: rgba(127, 127, 127, 0.16);
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.9em;
+      }
+      .katex {
+        display: inline-block;
+        padding: 0 4px;
+        font-family: Georgia, serif;
+        font-style: italic;
+        color: var(--accent);
+      }
+      .sim-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 16px 0;
+        padding: 12px;
+        background: var(--surface);
+        border: 1px dashed var(--border);
+        border-radius: 8px;
+      }
+      .sim-bar button {
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg);
+        color: var(--text);
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="#article">Overview</a>
+      <a href="#docs">Documentation</a>
+      <a href="#academic">Research Notes</a>
+      <a href="#feed">Live Feed</a>
+      <button type="button" id="toggleTheme">Switch Dark Mode</button>
+    </nav>
+
+    <main>
+      <article id="article">
+        <h1>Building Low-Latency Full-Page AI Translation Without Breaking Modern Web Layouts</h1>
+        <p>
+          Modern web pages mix rich editorial typography with interactive <a href="#spa-route" id="spaLink">single-page navigation</a>,
+          inline code such as <code>chrome.scripting.insertCSS()</code>, and dynamic state updates. A reliable translator must stream
+          results immediately for the visible viewport while preserving clickable links and framework stability.
+        </p>
+
+        <div class="row-chips">
+          <span class="chip">Pull requests</span>
+          <span class="chip">Discussions</span>
+          <span class="chip">Releases</span>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>Flex Column Card Test</h3>
+            <p>Even inside a flex-direction column container, this paragraph should stay in bilingual mode instead of collapsing into compact UI replacement.</p>
+          </div>
+          <div class="card">
+            <h3>Language Detection Guard</h3>
+            <p>这段已经是简体中文，开启中文全屏翻译时应当被自动跳过，不发送多余的 API 请求。</p>
+            <p>今日は新しい翻訳アーキテクチャの性能検証を行います。</p>
+          </div>
+        </div>
+      </article>
+
+      <section id="docs">
+        <h2>Technical Documentation &amp; Code Protection</h2>
+        <p>Run <code>npm test</code> or inspect the configuration snippet below; block code must never be modified:</p>
+        <pre><code>async function translateViewport(segments) {
+  const response = await fetch("https://api.deepseek.com/chat/completions");
+  return response.json();
+}</code></pre>
+      </section>
+
+      <section id="academic">
+        <h2>Academic Formula &amp; Citation Preservation</h2>
+        <p>
+          In attention networks<sup>[1]</sup>, the scaled dot-product formulation is defined as
+          <span class="katex" id="formula-1"><span class="katex-html">softmax(QK^T / sqrt(d_k))V</span></span>,
+          enabling parallel sequence modeling across long documents<sup>[2,3]</sup>.
+        </p>
+      </section>
+
+      <section id="feed">
+        <h2>React Re-render, Dynamic Stream &amp; Open Shadow DOM Stress Lab</h2>
+        <div class="sim-bar">
+          <button type="button" id="btnOverwrite">Simulate React textContent Overwrite</button>
+          <button type="button" id="btnResetStyle">Simulate React style/class Reset</button>
+          <button type="button" id="btnAppendFeed">Append Dynamic Comment</button>
+          <button type="button" id="btnSpamRender">Trigger High-Frequency Re-render (Budget Test)</button>
+        </div>
+
+        <div class="card" id="reactCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Simulated React Component</strong>
+            <time datetime="2026-12-01T12:00:00Z">2h ago</time>
+          </div>
+          <p id="reactMutableP">This paragraph simulates a React node whose parent occasionally overwrites textContent or resets inline styles.</p>
+          <button type="button" id="reactCountBtn">Like this post</button>
+        </div>
+
+        <div id="dynamicFeed"></div>
+        <div id="shadowHost" style="margin-top: 16px;"></div>
+      </section>
+    </main>
+
+    <script>
+      document.getElementById("toggleTheme").addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+      });
+
+      let spaClicks = 0;
+      document.getElementById("spaLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        spaClicks += 1;
+        console.log("[Fixture] SPA link proxy fired, total clicks =", spaClicks);
+      });
+
+      // Simulated React textContent wipe (tests MO self-healing remount)
+      document.getElementById("btnOverwrite").addEventListener("click", () => {
+        const p = document.getElementById("reactMutableP");
+        p.textContent = "This paragraph simulates a React node whose parent occasionally overwrites textContent or resets inline styles.";
+      });
+
+      // Simulated React className + style reset (tests data-lp-mode resilience)
+      document.getElementById("btnResetStyle").addEventListener("click", () => {
+        const p = document.getElementById("reactMutableP");
+        p.className = "react-reset-class";
+        p.setAttribute("style", "opacity: 1;");
+      });
+
+      let commentIdx = 0;
+      document.getElementById("btnAppendFeed").addEventListener("click", () => {
+        commentIdx += 1;
+        const box = document.createElement("div");
+        box.className = "card";
+        box.style.marginTop = "10px";
+        box.innerHTML = `<p>Dynamic comment #${commentIdx}: Streaming viewport-first translation should automatically detect and translate newly appended comments.</p>`;
+        document.getElementById("dynamicFeed").appendChild(box);
+      });
+
+      // Tests NB3: 10s / 3-remount budget should stop CPU ping-pong on unstable nodes
+      document.getElementById("btnSpamRender").addEventListener("click", () => {
+        const p = document.getElementById("reactMutableP");
+        let runs = 0;
+        const timer = setInterval(() => {
+          runs += 1;
+          p.textContent = "This paragraph simulates a React node whose parent occasionally overwrites textContent or resets inline styles.";
+          if (runs >= 6) clearInterval(timer);
+        }, 300);
+      });
+
+      // Open Shadow DOM host (simulates modern Reddit shreddit-* components)
+      const shadowHost = document.getElementById("shadowHost");
+      const sr = shadowHost.attachShadow({ mode: "open" });
+      sr.innerHTML = `
+        <style>
+          .sh-card { padding: 14px 16px; border: 1px solid #8884; border-radius: 10px; }
+          p { margin: 6px 0; }
+        </style>
+        <div class="sh-card">
+          <h3>Open Shadow DOM Post</h3>
+          <p>Content rendered inside an open Shadow Root should also be discovered, styled via adoptedStyleSheets, and translated smoothly.</p>
+        </div>
+      `;
+    </script>
+  </body>
+</html>
